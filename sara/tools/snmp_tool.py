@@ -81,7 +81,7 @@ def run(target: str, timeout: int = 5) -> ToolResult:
                 found[community] = desc
         except socket.timeout:
             continue
-        except Exception:
+        except Exception:  # nosec B112 -- best-effort: a failure here means no data, not a fault
             continue
 
     if not found:

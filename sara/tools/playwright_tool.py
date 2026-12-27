@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
+import subprocess  # nosec B404 -- the subprocess module is used only for the vetted scanner and CLI calls
 import tempfile
 import time
 from pathlib import Path
@@ -136,6 +136,6 @@ def _run_node(args: dict, timeout: int) -> tuple[int, str, str]:
     with tempfile.TemporaryDirectory(prefix=".pw-", dir=ROOT) as d:
         path = Path(d) / "run.mjs"
         path.write_text(_SCRIPT)
-        r = subprocess.run(["node", str(path), json.dumps(args)],
+        r = subprocess.run(["node", str(path), json.dumps(args)],  # nosec B603 B607 -- argv list, no shell; arguments come from the operator or vetted tool code
                            capture_output=True, text=True, timeout=timeout)
     return r.returncode, r.stdout, r.stderr

@@ -37,7 +37,7 @@ class FindingGroups:
         if self._path and self._path.exists():
             try:
                 return json.loads(self._path.read_text())
-            except Exception:
+            except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         return {}
 

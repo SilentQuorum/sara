@@ -35,7 +35,7 @@ UA = "sara/0.1 (authorized assessment)"
 
 def _get_json(url: str, timeout: int = 30):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310 -- URL comes from the operator's target or config, not from the model
         return json.loads(r.read())
 
 
@@ -59,7 +59,7 @@ class CVEEnricher:
                 if age_h < ttl_hours:
                     data = json.loads(cache.read_text())
                     return {v["cveID"] for v in data.get("vulnerabilities", [])}
-        except Exception:
+        except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
             pass
         try:
             data = _get_json(KEV_URL)

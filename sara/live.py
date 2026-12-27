@@ -79,7 +79,7 @@ class LiveSession:
         if sink is not None:
             try:
                 sink(ev)
-            except Exception:  # noqa: BLE001 — a sink must never break a run
+            except Exception:  # noqa: BLE001 — a sink must never break a run  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         return ev
 

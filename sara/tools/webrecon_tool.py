@@ -219,7 +219,7 @@ def run(target: str, max_pages: int = 12, timeout: int = 15) -> ToolResult:
     ex = _Extractor()
     try:
         ex.feed(body.decode("utf-8", "replace"))
-    except Exception:
+    except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
         pass
 
     # shallow same-host crawl for more forms/endpoints
@@ -236,7 +236,7 @@ def run(target: str, max_pages: int = 12, timeout: int = 15) -> ToolResult:
         if b:
             try:
                 ex.feed(b.decode("utf-8", "replace"))
-            except Exception:
+            except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
 
     # comments & emails from the root body

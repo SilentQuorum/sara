@@ -75,7 +75,8 @@ class Murmur3(unittest.TestCase):
 class _CorsHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", self.headers.get("Origin") or "*")
+        origin = (self.headers.get("Origin") or "*").replace("\r", "").replace("\n", "")
+        self.send_header("Access-Control-Allow-Origin", origin)
         self.send_header("Access-Control-Allow-Credentials", "true")
         self.send_header("Content-Type", "text/html")
         self.end_headers()

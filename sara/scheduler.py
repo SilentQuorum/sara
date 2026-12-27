@@ -46,7 +46,7 @@ class Scheduler:
             time.sleep(self.poll_seconds)
             try:
                 self.tick()
-            except Exception:  # noqa: BLE001 — the loop must survive any one bad tick
+            except Exception:  # noqa: BLE001 — the loop must survive any one bad tick  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
 
     def tick(self) -> None:

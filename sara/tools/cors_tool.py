@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 
 from ..netguard import open_same_host
 from .base import ToolResult
@@ -54,7 +55,7 @@ def run(target: str, timeout: int = 15) -> ToolResult:
         results.append(r)
 
     r = _check(url, base.replace("://", "://sub.") + ".evil.com", timeout)
-    if r and "evil.com" in r["acao"]:
+    if r and (urlparse(r["acao"]).hostname or "").endswith("evil.com"):
         sev = "high" if r["credentials"] else "medium"
         issues.append((sev, "CORS reflects subdomain-prefixed origin",
                        f"Sent Origin with evil.com suffix, got ACAO: {r['acao']}"))

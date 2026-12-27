@@ -42,7 +42,7 @@ def _resolves_loopback_only(hostname: str) -> bool:
 def _get(url: str, timeout: int = 6) -> tuple[int, bytes]:
     req = urllib.request.Request(url, headers={"User-Agent": "sqrtech-lab/1.0"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as res:  # noqa: S310 — loopback-only, checked above
+        with urllib.request.urlopen(req, timeout=timeout) as res:  # noqa: S310 — loopback-only, checked above  # nosec B310 -- URL comes from the operator's target or config, not from the model
             return res.status, res.read(65536)
     except urllib.error.HTTPError as e:
         return e.code, b""

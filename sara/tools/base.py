@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404 -- the subprocess module is used only for the vetted scanner and CLI calls
 import threading
 import time
 from dataclasses import dataclass
@@ -92,7 +92,7 @@ def run_cmd(argv: list[str], timeout: int = 120, input_text: str | None = None) 
             capture_output=True,
             text=True,
             timeout=timeout,
-            shell=False,
+            shell=False,  # nosec B603 -- argv list, no shell; arguments come from the operator or vetted tool code
             input=input_text,
         )
         rc, out, err = proc.returncode, proc.stdout, proc.stderr

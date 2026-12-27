@@ -58,7 +58,7 @@ class MCPServer:
             headers["Mcp-Session-Id"] = self._session
         req = urllib.request.Request(self.url, data=json.dumps(message).encode(),
                                      headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # nosec B310 -- URL comes from the operator's target or config, not from the model
             self._session = resp.headers.get("Mcp-Session-Id") or self._session
             if "id" not in message:          # a notification has no reply
                 return {}

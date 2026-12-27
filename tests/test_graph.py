@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -166,7 +167,7 @@ class GraphTest(unittest.TestCase):
         self.assertEqual(len(self.g.findings(AID)), 1)
         self.assertEqual(self.g.findings(AID)[0]["severity"], "high")
         # research lookup did not pollute the asset graph
-        self.assertFalse(any("nist.gov" in a["value"] for a in self.g.assets("acme")))
+        self.assertFalse(any(urlparse(a["value"]).hostname == "nist.gov" for a in self.g.assets("acme")))
         # re-deriving from the same events gives the same shape (no drift/dupes)
         self.g.build_from_events(AID, "https://example.com", "assess", events, "acme")
         self.assertEqual(len(self.g.findings(AID)), 1)

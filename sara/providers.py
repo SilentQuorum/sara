@@ -26,7 +26,7 @@ import os
 import re
 import shlex
 import shutil
-import subprocess
+import subprocess  # nosec B404 -- the subprocess module is used only for the vetted scanner and CLI calls
 import tempfile
 import time
 import urllib.error
@@ -91,7 +91,7 @@ def _http(url: str, payload: dict, headers: dict, timeout: int = 600) -> dict:
         if delay:
             time.sleep(delay)
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310 -- URL comes from the operator's target or config, not from the model
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")[:500]
@@ -106,7 +106,7 @@ def _http(url: str, payload: dict, headers: dict, timeout: int = 600) -> dict:
 def _http_get(url: str, headers: dict, timeout: int = 20) -> dict:
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310 -- URL comes from the operator's target or config, not from the model
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         raise LLMError(f"HTTP {e.code} from {url}: {e.read().decode(errors='replace')[:300]}")
@@ -571,8 +571,6 @@ class CliProvider(BaseProvider):
                       or preset["stdin"])
         self.timeout = timeout
         resolved = shutil.which(binary)
-        if not resolved and os.path.isabs(binary) and os.path.isfile(binary):
-            resolved = os.path.realpath(binary)
         if not resolved:
             raise LLMError(f"CLI backend: '{binary}' not found on PATH. Install the {tool} CLI, or set "
                            f"SARA_CLI_BIN (or --base-url) to its path.")
@@ -623,10 +621,12 @@ class CliProvider(BaseProvider):
                 # an empty working directory: the CLI must not pick up this project's files
                 with tempfile.TemporaryDirectory(prefix="sara_cli_") as cwd:
                     if self.stdin:
-                        proc = subprocess.run(argv, input=prompt, capture_output=True, text=True,
+                        proc = subprocess.run(argv, input=prompt, capture_output=True, text=True,  # nosec B603 -- argv list, no shell; arguments come from the operator or vetted tool code
                                               timeout=self.timeout, cwd=cwd)
                     else:
-                        proc = subprocess.run([*argv, prompt], capture_output=True, text=True,
+                        # a prompt that starts with "-" would be read as a CLI option
+                        arg = prompt if not prompt.startswith("-") else "\n" + prompt
+                        proc = subprocess.run([*argv, arg], capture_output=True, text=True,  # nosec B603 -- argv list, no shell; arguments come from the operator or vetted tool code
                                               timeout=self.timeout, cwd=cwd)
             except subprocess.TimeoutExpired:
                 if attempt == 0:

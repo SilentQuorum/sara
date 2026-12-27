@@ -48,7 +48,7 @@ def send(url: str, text: str, timeout: int = 10) -> bool:
     payload = json.dumps({"text": text}).encode()
     req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 — operator-supplied URL
+        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 — operator-supplied URL  # nosec B310 -- URL comes from the operator's target or config, not from the model
             return 200 <= r.status < 300
     except (urllib.error.URLError, TimeoutError, OSError):
         return False

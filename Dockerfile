@@ -3,7 +3,7 @@
 # Scanner versions are pinned (GitHub binaries by checksum too). The base image and
 # Debian packages are not, so a rebuild picks up their security fixes.
 
-FROM python:3.13-slim-trixie AS fetch
+FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS fetch
 ARG TARGETARCH
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip
 COPY tools/container-binaries.txt /tmp/
@@ -24,14 +24,16 @@ RUN mkdir -p /keep/http \
  && mv network ssl dns helpers /keep/ \
  && mv http/exposures http/misconfiguration http/technologies http/takeovers http/cves /keep/http/
 
-FROM python:3.13-slim-trixie
+FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 RUN apt-get update \
  && apt-get install -y --no-install-recommends nmap bind9-dnsutils whatweb ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --create-home --uid 10001 sara \
  && install -d -o sara -g sara -m 700 /data
+RUN python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
 RUN python -m venv /opt/pytools \
  && /opt/pytools/bin/pip install --no-cache-dir wafw00f==2.4.2 arjun==2.2.7 dnstwist==20250130 \
+    "urllib3>=2.8.0" "msgpack>=1.2.1" \
  && ln -s /opt/pytools/bin/wafw00f /opt/pytools/bin/arjun /opt/pytools/bin/dnstwist /usr/local/bin/
 COPY --from=fetch /out/ /usr/local/bin/
 COPY --from=fetch /common.txt /app/tools/wordlists/common.txt

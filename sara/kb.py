@@ -113,19 +113,28 @@ class KnowledgeBase:
         query = (query or "").strip()
         if not query:
             return []
-        where = " AND assessment_id=?" if assessment_id is not None else ""
-        params: list = [assessment_id] if assessment_id is not None else []
+        scoped = assessment_id is not None
         with self._lock:
             if self._fts:
                 match = " OR ".join(f'"{w}"' for w in _WORD.findall(query.lower())) or query
                 try:
-                    sql = ("SELECT kb.* FROM kb_fts JOIN kb ON kb.id = kb_fts.rowid "
-                           "WHERE kb_fts MATCH ?" + where + " ORDER BY bm25(kb_fts) LIMIT ?")
-                    rows = self._db.execute(sql, [match, *params, k]).fetchall()
+                    if scoped:
+                        rows = self._db.execute(
+                            "SELECT kb.* FROM kb_fts JOIN kb ON kb.id = kb_fts.rowid "
+                            "WHERE kb_fts MATCH ? AND assessment_id=? ORDER BY bm25(kb_fts) LIMIT ?",
+                            (match, assessment_id, k)).fetchall()
+                    else:
+                        rows = self._db.execute(
+                            "SELECT kb.* FROM kb_fts JOIN kb ON kb.id = kb_fts.rowid "
+                            "WHERE kb_fts MATCH ? ORDER BY bm25(kb_fts) LIMIT ?",
+                            (match, k)).fetchall()
                     return [dict(r) for r in rows]
                 except sqlite3.OperationalError:
                     pass   # malformed MATCH syntax from unusual input — fall through
-            rows = self._db.execute("SELECT * FROM kb WHERE 1=1" + where, params).fetchall()
+            if scoped:
+                rows = self._db.execute("SELECT * FROM kb WHERE assessment_id=?", (assessment_id,)).fetchall()
+            else:
+                rows = self._db.execute("SELECT * FROM kb").fetchall()
         qt = set(_WORD.findall(query.lower()))
         scored = []
         for r in rows:

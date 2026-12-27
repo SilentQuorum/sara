@@ -72,7 +72,7 @@ class LLMPool(BaseProvider):
         for _label, provider in self._ordered_candidates():
             try:
                 return provider.ping()
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001  # nosec B112 -- best-effort: a failure here means no data, not a fault
                 continue
         return []
 

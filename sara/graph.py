@@ -286,7 +286,7 @@ class GraphStore:
                 merged = {}
                 try:
                     merged = json.loads(row["attrs"] or "{}")
-                except Exception:  # noqa: BLE001
+                except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
                     pass
                 merged.update(attrs or {})
                 self._db.execute(
@@ -573,9 +573,9 @@ class GraphStore:
                 "SELECT id FROM exploration_nodes WHERE assessment_id=?",
                 (assessment_id,))]
             if ids:
-                placeholders = ",".join("?" * len(ids))
                 self._db.execute(
-                    "DELETE FROM exploration_anchors WHERE node_id IN (" + placeholders + ")", ids)
+                    "DELETE FROM exploration_anchors WHERE node_id IN (SELECT value FROM json_each(?))",
+                    (json.dumps(ids),))
             self._db.execute(
                 "DELETE FROM exploration_nodes WHERE assessment_id=?", (assessment_id,))
             self._db.execute(

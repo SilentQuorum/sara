@@ -21,7 +21,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404 -- the subprocess module is used only for the vetted scanner and CLI calls
 import sys
 import tempfile
 
@@ -124,7 +124,7 @@ def run(code: str, findings=None, sandbox: bool = True, timeout: int = 20) -> To
             boundary = "UNSANDBOXED (full network+fs; operator-enabled)"
 
         try:
-            p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, cwd=td, env=env)
+            p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, cwd=td, env=env)  # nosec B603 -- argv list, no shell; arguments come from the operator or vetted tool code
         except subprocess.TimeoutExpired:
             return ToolResult("analyze", "(offline)", False, f"analysis timed out after {timeout}s")
 

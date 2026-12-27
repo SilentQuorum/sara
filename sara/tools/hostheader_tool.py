@@ -56,7 +56,7 @@ def run(target: str, timeout: int = 15) -> ToolResult:
     ]:
         try:
             status, hdrs, body = _raw_get(host, port, path, use_tls, host_hdr, timeout)
-        except Exception:
+        except Exception:  # nosec B112 -- best-effort: a failure here means no data, not a fault
             continue
         reflected_in_body = canary in body
         location = hdrs.get("location", "")
@@ -96,7 +96,7 @@ def run(target: str, timeout: int = 15) -> ToolResult:
             note_request(f"{'https' if use_tls else 'http'}://{host}:{port}{path}", r.status,
                          r.headers, started)
             conn.close()
-        except Exception:
+        except Exception:  # nosec B112 -- best-effort: a failure here means no data, not a fault
             continue
         if canary in location:
             issues.append(("high", f"{extra_hdr} reflected in Location",

@@ -35,7 +35,7 @@ class Ollama:
         """Return installed model names, or raise if Ollama is unreachable."""
         try:
             req = urllib.request.Request(self.host + "/api/tags")
-            with urllib.request.urlopen(req, timeout=10) as r:
+            with urllib.request.urlopen(req, timeout=10) as r:  # nosec B310 -- URL comes from the operator's target or config, not from the model
                 data = json.loads(r.read())
             return [m.get("name", "") for m in data.get("models", [])]
         except urllib.error.URLError as e:
@@ -61,7 +61,7 @@ class Ollama:
             headers={"Content-Type": "application/json"},
         )
         try:
-            with urllib.request.urlopen(req, timeout=600) as r:
+            with urllib.request.urlopen(req, timeout=600) as r:  # nosec B310 -- URL comes from the operator's target or config, not from the model
                 data = json.loads(r.read())
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")

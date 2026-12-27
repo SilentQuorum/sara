@@ -63,7 +63,7 @@ def _fetch_page(url: str, timeout: int = 20) -> ToolResult:
     p = _Text()
     try:
         p.feed(body.decode("utf-8", "replace"))
-    except Exception:
+    except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
         pass
     text = re.sub(r"\s+\n", "\n", " ".join(p.buf))
     ok = 200 <= status < 300

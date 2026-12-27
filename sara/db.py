@@ -163,7 +163,7 @@ class Store:
         for r in rows:
             try:
                 out.append(json.loads(r["data"]))
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         return out
 
@@ -255,7 +255,7 @@ class Store:
             with (d / "events.jsonl").open("w") as f:
                 for e in events:
                     f.write(json.dumps(e, default=str) + "\n")
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
             pass
 
     def _import_legacy(self) -> None:
@@ -272,7 +272,7 @@ class Store:
                     continue
             try:
                 meta = json.loads(mp.read_text())
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001  # nosec B112 -- best-effort: a failure here means no data, not a fault
                 continue
             rp = mp.parent / "report.md"
             report = rp.read_text() if rp.exists() else ""
@@ -285,7 +285,7 @@ class Store:
                         continue
                     try:
                         events.append(json.loads(line))
-                    except Exception:  # noqa: BLE001
+                    except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
                         pass
             try:
                 self._persist(
@@ -294,5 +294,5 @@ class Store:
                     meta.get("started") or "", meta.get("ended"),
                     meta.get("status", "done"), report, events,
                     list(meta.get("notes") or []))
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass

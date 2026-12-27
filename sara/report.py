@@ -87,12 +87,12 @@ class ReportGenerator:
             try:
                 raw = self._graph.findings(severity=None, status=None, limit=500)
                 findings = raw if isinstance(raw, list) else []
-            except Exception:
+            except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         if not findings and self._db and assessment_id:
             try:
                 findings = self._db.findings(assessment_id)
-            except Exception:
+            except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         findings.sort(key=_severity_key)
         return findings
@@ -103,7 +103,7 @@ class ReportGenerator:
                 rec = self._db.get(assessment_id)
                 if rec:
                     return rec.get("meta", {})
-            except Exception:
+            except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         return {}
 

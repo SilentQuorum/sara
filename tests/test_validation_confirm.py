@@ -23,7 +23,7 @@ class FakeApp(BaseHTTPRequestHandler):
             v = q.get("x", [""])[0]
             return self._ok(f"<p>{v}</p>".encode(), "text/html")
         if path == "/goto":
-            v = q.get("next", [""])[0]
+            v = q.get("next", [""])[0].replace("\r", "").replace("\n", "")
             self.send_response(302)
             self.send_header("Location", v or "/")
             self.send_header("Content-Length", "0")

@@ -520,7 +520,7 @@ def _run_agent(target: str, objective: str, iterations: int, model: str,
                 safe = (scope.normalize(target) or "target").replace("/", "_").replace(":", "_")
                 (reports_dir / f"plan_of_action_{safe}.md").write_text(report)
                 LIVE.emit("saved", text=f"reports/plan_of_action_{safe}.md")
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         except Exception as pe:  # noqa: BLE001
             LIVE.emit("warning", text=f"Plan of Action skipped: {pe}")
@@ -570,7 +570,7 @@ def _run_agent(target: str, objective: str, iterations: int, model: str,
         try:
             _append_evidence_to_report()
             LIVE.emit("report", text=LIVE.report, consolidated=True)
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
             pass
         try:
             RUNS.finalize(LIVE.run_id, LIVE.report, list(LIVE.run_log),
@@ -2014,7 +2014,7 @@ def main():
         if len(os.environ.get("SARA_TOKEN", "")) < 16:
             ap.error("binding a non-loopback address requires SARA_TOKEN (16+ characters)")
         log.warning("serving plain HTTP on %s: put a TLS reverse proxy in front", args.host)
-    if args.host not in ("0.0.0.0", "::"):
+    if args.host not in ("0.0.0.0", "::"):  # nosec B104 -- bind-all is opt-in and refused without SARA_TOKEN (see the check above)
         ALLOWED_HOSTS.add(args.host.lower())
     ALLOWED_HOSTS.update(h.strip().lower() for h in
                          os.environ.get("SARA_ALLOWED_HOSTS", "").split(",") if h.strip())

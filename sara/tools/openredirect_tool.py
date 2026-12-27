@@ -20,20 +20,25 @@ _PARAMS = ("url", "redirect", "redirect_uri", "next", "return", "returnTo",
 _CANARY = "https://evil.example.com/redir-test"
 
 
+def _points_at_canary(url: str) -> bool:
+    host = urlparse(url).hostname or ""
+    return host == "evil.example.com" or host.endswith(".evil.example.com")
+
+
 def _test_param(base_url: str, param: str, timeout: int) -> dict | None:
     test_url = f"{base_url}?{urlencode({param: _CANARY})}"
     req = urllib.request.Request(test_url, headers={"User-Agent": "sara"})
     try:
         with open_same_host(req, timeout) as r:
             location = dict(r.getheaders()).get("Location", "")
-            if _CANARY in location or "evil.example.com" in location:
+            if _CANARY in location or _points_at_canary(location):
                 return {"param": param, "status": r.status, "location": location}
     except urllib.error.HTTPError as e:
         hdrs = dict(e.headers.items()) if e.headers else {}
         location = hdrs.get("Location", "")
-        if e.code in (301, 302, 303, 307, 308) and ("evil.example.com" in location):
+        if e.code in (301, 302, 303, 307, 308) and _points_at_canary(location):
             return {"param": param, "status": e.code, "location": location}
-    except Exception:
+    except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
         pass
     return None
 

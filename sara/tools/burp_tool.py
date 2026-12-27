@@ -44,7 +44,7 @@ def _post(url: str, body: dict, timeout: int) -> tuple[int, dict, str]:
     data = json.dumps(body).encode()
     req = urllib.request.Request(url, data=data, method="POST",
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (operator-set URL)
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (operator-set URL)  # nosec B310 -- URL comes from the operator's target or config, not from the model
         loc = r.headers.get("Location", "")
         raw = r.read().decode("utf-8", "replace")
         try:
@@ -54,7 +54,7 @@ def _post(url: str, body: dict, timeout: int) -> tuple[int, dict, str]:
 
 
 def _get(url: str, timeout: int) -> dict:
-    with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310
+    with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310  # nosec B310 -- URL comes from the operator's target or config, not from the model
         return json.loads(r.read().decode("utf-8", "replace") or "{}")
 
 

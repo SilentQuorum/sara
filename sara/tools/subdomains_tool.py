@@ -34,7 +34,7 @@ def _crtsh(domain: str, timeout: int = 30) -> set[str]:
     found: set[str] = set()
     started = time.monotonic()
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310 -- URL comes from the operator's target or config, not from the model
             note_request(req, r.status, r.headers, started)
             data = json.loads(r.read())
         for row in data:
@@ -42,7 +42,7 @@ def _crtsh(domain: str, timeout: int = 30) -> set[str]:
                 name = name.strip().lstrip("*.").lower()
                 if name.endswith(domain):
                     found.add(name)
-    except Exception:
+    except Exception:  # nosec B110 -- best-effort: a failure here means no data, not a fault
         pass
     return found
 

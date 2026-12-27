@@ -74,7 +74,7 @@ class RunStore:
                 meta["event_count"] = len(events)
                 meta["findings"] = _tally(events)
                 mp.write_text(json.dumps(meta, indent=2))
-            except Exception:  # noqa: BLE001 — persistence must never crash a run
+            except Exception:  # noqa: BLE001 — persistence must never crash a run  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
 
     # -- read --------------------------------------------------------------
@@ -84,7 +84,7 @@ class RunStore:
         for mp in self.base.glob("*/meta.json"):
             try:
                 out.append(json.loads(mp.read_text()))
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001  # nosec B110 -- best-effort: a failure here means no data, not a fault
                 pass
         out.sort(key=lambda m: m.get("started") or "", reverse=True)
         return out

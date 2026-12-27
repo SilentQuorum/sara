@@ -10,13 +10,15 @@ import hashlib
 import io
 import json
 import logging
-import os
+import re
 import tarfile
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
 log = logging.getLogger("sara.archives")
+
+_ARCHIVE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,200}\.tar\.gz")
 
 
 class ArchiveStore:
@@ -27,11 +29,9 @@ class ArchiveStore:
         self._lock = threading.Lock()
 
     def _safe_path(self, name: str) -> Path:
-        safe = Path(os.path.basename(name))
-        resolved = (self.archive_dir / safe).resolve()
-        if not str(resolved).startswith(str(self.archive_dir.resolve())):
-            raise ValueError(f"path traversal blocked: {name!r}")
-        return resolved
+        if not _ARCHIVE_NAME.fullmatch(name or ""):
+            raise ValueError(f"invalid archive name: {name!r}")
+        return self.archive_dir / name
 
     def _add_bytes(self, tar: tarfile.TarFile, name: str, data: bytes) -> None:
         info = tarfile.TarInfo(name=name)
