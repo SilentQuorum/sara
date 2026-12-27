@@ -38,7 +38,8 @@ RUN apt-get update \
  && install -d -o sara -g sara -m 700 /data
 COPY tools/system-requirements.lock /tmp/
 RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/system-requirements.lock \
- && rm /tmp/system-requirements.lock
+ && rm /tmp/system-requirements.lock \
+ && rm -f "$(python -c 'import ensurepip, os; print(os.path.join(os.path.dirname(ensurepip.__file__), "_bundled"))')"/*.whl
 COPY tools/container-requirements.lock /tmp/
 RUN python -m venv /opt/pytools \
  && /opt/pytools/bin/pip install --no-cache-dir --require-hashes -r /tmp/container-requirements.lock \
