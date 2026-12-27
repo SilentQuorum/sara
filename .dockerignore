@@ -5,6 +5,7 @@
 tools/*
 !tools/container-binaries.txt
 !tools/container-requirements.lock
+!tools/system-requirements.lock
 !config/scope.demo.json
 !config/scope.example.json
 !server.py

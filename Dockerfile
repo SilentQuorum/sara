@@ -30,7 +30,9 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --create-home --uid 10001 sara \
  && install -d -o sara -g sara -m 700 /data
-RUN python -m pip install --no-cache-dir --upgrade "setuptools>=78.1.1"
+COPY tools/system-requirements.lock /tmp/
+RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/system-requirements.lock \
+ && rm /tmp/system-requirements.lock
 COPY tools/container-requirements.lock /tmp/
 RUN python -m venv /opt/pytools \
  && /opt/pytools/bin/pip install --no-cache-dir --require-hashes -r /tmp/container-requirements.lock \

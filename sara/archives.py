@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import logging
+import os
 import re
 import tarfile
 import threading
@@ -53,7 +54,7 @@ class ArchiveStore:
         archive_name = f"{assessment_id}.tar.gz"
         if not _ARCHIVE_NAME.fullmatch(archive_name):
             raise ValueError(f"invalid assessment id: {assessment_id!r}")
-        archive_path = self.archive_dir / archive_name
+        archive_path = self.archive_dir / os.path.basename(archive_name)
 
         with self._lock:
             buf = io.BytesIO()
