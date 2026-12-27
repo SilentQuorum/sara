@@ -1,6 +1,7 @@
 # SARA by SQRTech
 
 [![tests](https://github.com/SilentQuorum/sara/actions/workflows/test.yml/badge.svg)](https://github.com/SilentQuorum/sara/actions/workflows/test.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/SilentQuorum/sara/badge)](https://securityscorecards.dev/viewer/?uri=github.com/SilentQuorum/sara)
 ![version](https://img.shields.io/badge/version-0.2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![licence](https://img.shields.io/badge/licence-Apache--2.0-green)
