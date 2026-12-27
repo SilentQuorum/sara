@@ -1,18 +1,4 @@
-# Scanner releases the Dockerfile installs: architecture, binary, SHA-256, URL.
-# To upgrade one, change its URL and take the new checksum from the project's release page.
-amd64 nuclei ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6 https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_linux_amd64.zip
-amd64 httpx 04c90929d8b20afec1ba859036beb86277cefa91e48adeff770137c9b37a9866 https://github.com/projectdiscovery/httpx/releases/download/v1.13.1/httpx_1.13.1_linux_amd64.zip
-amd64 subfinder a39c3e5c7a26ef3c430915c4d6cbf7716a00f26769a75e9405aba796142eba37 https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_linux_amd64.zip
-amd64 katana 143281b738bfc745469447930529c085ac84122cf5c94ed25ed54542f1a8f59f https://github.com/projectdiscovery/katana/releases/download/v1.9.0/katana_1.9.0_linux_amd64.zip
-amd64 dnsx 438b964653056dd51dcfe614b1a16f8bced3cc48a1d27bc07cc6fdf2ef2a9533 https://github.com/projectdiscovery/dnsx/releases/download/v1.3.1/dnsx_1.3.1_linux_amd64.zip
-amd64 tlsx 9458e2066d311f9d96973a6a103922fe2529ee98f1061eff464917f6f22809d4 https://github.com/projectdiscovery/tlsx/releases/download/v1.5.0/tlsx_1.5.0_linux_amd64.zip
+# Prebuilt releases the Dockerfile installs (feroxbuster, a Rust tool): architecture, binary,
+# SHA-256, URL. Go scanners are built from source; see scanner-sources.txt.
 amd64 feroxbuster 8eab53f2506d26d2a79a394c87e591a6469fd2e3dfc8af3b8c94e3f93f970a0c https://github.com/epi052/feroxbuster/releases/download/v2.14.0/x86_64-linux-feroxbuster.zip
-amd64 gau 10e2e248c37cafb0be3f6d2931125296b95cd4186066d596d47fa417237529a9 https://github.com/lc/gau/releases/download/v2.2.4/gau_2.2.4_linux_amd64.tar.gz
-arm64 nuclei 8044e3d9768ba0a744b2872c1a87e813006f013da97ca9f50f7661a4203bec07 https://github.com/projectdiscovery/nuclei/releases/download/v3.11.1/nuclei_3.11.1_linux_arm64.zip
-arm64 httpx b31b6dab655705187cd739423125726f569286dbe11f320483e3352fa1a54e91 https://github.com/projectdiscovery/httpx/releases/download/v1.13.1/httpx_1.13.1_linux_arm64.zip
-arm64 subfinder 24913d49dddc1d3a5e99a4a7580da5be980959b9415b96f52c4f7f4124392190 https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_linux_arm64.zip
-arm64 katana 363fcda8823f246bab8a3ede695dd4432c22dfd2a5a958ce653e28e32e2e13db https://github.com/projectdiscovery/katana/releases/download/v1.9.0/katana_1.9.0_linux_arm64.zip
-arm64 dnsx dd657dd1ccee5e137eca2dbad0e97dbd067555f744adb97efcda774f1b2fbde1 https://github.com/projectdiscovery/dnsx/releases/download/v1.3.1/dnsx_1.3.1_linux_arm64.zip
-arm64 tlsx 04238d8df8f4e3ec4bd11608d2bcb9528287c0e8723bd57f5687818b9d71b9af https://github.com/projectdiscovery/tlsx/releases/download/v1.5.0/tlsx_1.5.0_linux_arm64.zip
 arm64 feroxbuster 8b3c30a2baf249963331ac1f9417e44eeadc00774b127e2452786a4f32a9a7ea https://github.com/epi052/feroxbuster/releases/download/v2.14.0/aarch64-linux-feroxbuster.zip
-arm64 gau c194992df360d3a24e021c6dc5a5a0576cfd769be1d19cccb29adc1d3759637d https://github.com/lc/gau/releases/download/v2.2.4/gau_2.2.4_linux_arm64.tar.gz

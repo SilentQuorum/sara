@@ -1,0 +1,9 @@
+# Go scanners built from source in the image. Each line: name, repository, release tag,
+# the commit that tag must point to, and the package to build.
+nuclei     projectdiscovery/nuclei     v3.11.1 a8c88feb4a1c8e961b7902534ce3af97e9d524a4 ./cmd/nuclei
+httpx      projectdiscovery/httpx      v1.13.1 ac49362e697d1fee1da9f800d5506ff9b4ce159b ./cmd/httpx
+subfinder  projectdiscovery/subfinder  v2.17.0 c97f25802892093060f0fc424bfc3f39e273693a ./cmd/subfinder
+katana     projectdiscovery/katana     v1.9.0  886ef331c50a312f4494e4835aa5acf3614986c4 ./cmd/katana
+dnsx       projectdiscovery/dnsx       v1.3.1  01e315f216db7d36198ec326fac13dd7846b1bec ./cmd/dnsx
+tlsx       projectdiscovery/tlsx       v1.5.0  53e3d20a14f917e423c970b4db2944a202e6549a ./cmd/tlsx
+gau        lc/gau                      v2.2.4  5d4e1270e632732756fe98717520c43c86e8bd18 ./cmd/gau

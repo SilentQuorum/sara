@@ -1,7 +1,13 @@
 # syntax=docker/dockerfile:1
 # The dashboard, the CLI and the scanners they drive, for amd64 and arm64.
-# Scanner versions are pinned (GitHub binaries by checksum too). The base image and
-# Debian packages are not, so a rebuild picks up their security fixes.
+# Go scanners are built from source at pinned commits, with dependencies raised to their
+# latest releases. Prebuilt binaries are checked by SHA-256. The base images are pinned by
+# digest, and Debian packages are not, so a rebuild picks up their security fixes.
+
+FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS scanners
+ARG TARGETARCH
+COPY tools/scanner-sources.txt tools/build-scanners.sh /src/
+RUN GOARCH="$TARGETARCH" sh /src/build-scanners.sh /out
 
 FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS fetch
 ARG TARGETARCH
@@ -39,6 +45,7 @@ RUN python -m venv /opt/pytools \
  && rm /tmp/container-requirements.lock \
  && ln -s /opt/pytools/bin/wafw00f /opt/pytools/bin/arjun /opt/pytools/bin/dnstwist /usr/local/bin/
 COPY --from=fetch /out/ /usr/local/bin/
+COPY --from=scanners /out/ /usr/local/bin/
 COPY --from=fetch /common.txt /app/tools/wordlists/common.txt
 COPY --from=fetch --chown=sara:sara /keep /home/sara/nuclei-templates
 WORKDIR /app
