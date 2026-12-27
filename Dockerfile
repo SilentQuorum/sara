@@ -9,7 +9,7 @@ ARG TARGETARCH
 COPY tools/scanner-sources.txt tools/build-scanners.sh /src/
 RUN GOARCH="$TARGETARCH" sh /src/build-scanners.sh /out
 
-FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS fetch
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS fetch
 ARG TARGETARCH
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates unzip
 COPY tools/container-binaries.txt /tmp/
@@ -30,7 +30,7 @@ RUN mkdir -p /keep/http \
  && mv network ssl dns helpers /keep/ \
  && mv http/exposures http/misconfiguration http/technologies http/takeovers http/cves /keep/http/
 
-FROM python:3.13-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 RUN apt-get update \
  && apt-get install -y --no-install-recommends nmap bind9-dnsutils whatweb ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
