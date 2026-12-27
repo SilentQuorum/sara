@@ -8,6 +8,7 @@ tools/*
 !tools/system-requirements.lock
 !tools/scanner-sources.txt
 !tools/build-scanners.sh
+!.clusterfuzzlite
 !config/scope.demo.json
 !config/scope.example.json
 !server.py
