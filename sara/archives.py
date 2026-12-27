@@ -28,10 +28,10 @@ class ArchiveStore:
         self._db = db_store
         self._lock = threading.Lock()
 
-    def _safe_path(self, name: str) -> Path:
+    def _existing(self, name: str) -> Path | None:
         if not _ARCHIVE_NAME.fullmatch(name or ""):
             raise ValueError(f"invalid archive name: {name!r}")
-        return self.archive_dir / name
+        return next((p for p in self.archive_dir.glob("*.tar.gz") if p.name == name), None)
 
     def _add_bytes(self, tar: tarfile.TarFile, name: str, data: bytes) -> None:
         info = tarfile.TarInfo(name=name)
@@ -51,7 +51,9 @@ class ArchiveStore:
         notes = self._db.notes(assessment_id)
 
         archive_name = f"{assessment_id}.tar.gz"
-        archive_path = self._safe_path(archive_name)
+        if not _ARCHIVE_NAME.fullmatch(archive_name):
+            raise ValueError(f"invalid assessment id: {assessment_id!r}")
+        archive_path = self.archive_dir / archive_name
 
         with self._lock:
             buf = io.BytesIO()
@@ -83,8 +85,8 @@ class ArchiveStore:
         }
 
     def restore(self, archive_name: str) -> dict:
-        archive_path = self._safe_path(archive_name)
-        if not archive_path.exists():
+        archive_path = self._existing(archive_name)
+        if archive_path is None:
             raise ValueError(f"archive {archive_name!r} not found")
 
         with tarfile.open(str(archive_path), "r:gz") as tar:
@@ -112,8 +114,8 @@ class ArchiveStore:
         return archives
 
     def remove(self, archive_name: str) -> bool:
-        p = self._safe_path(archive_name)
-        if p.exists() and p.suffix == ".gz":
+        p = self._existing(archive_name)
+        if p is not None:
             p.unlink()
             return True
         return False

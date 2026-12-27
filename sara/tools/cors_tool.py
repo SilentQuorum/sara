@@ -12,6 +12,10 @@ from .base import ToolResult
 from ._probe import origin, report, schema, summarize
 
 
+def _is_evil_host(host: str) -> bool:
+    return host == "evil.com" or host.endswith(".evil.com")
+
+
 def _check(url: str, test_origin: str, timeout: int) -> dict | None:
     req = urllib.request.Request(url, headers={
         "User-Agent": "sara", "Origin": test_origin})
@@ -55,7 +59,7 @@ def run(target: str, timeout: int = 15) -> ToolResult:
         results.append(r)
 
     r = _check(url, base.replace("://", "://sub.") + ".evil.com", timeout)
-    if r and (urlparse(r["acao"]).hostname or "").endswith("evil.com"):
+    if r and _is_evil_host(urlparse(r["acao"]).hostname or ""):
         sev = "high" if r["credentials"] else "medium"
         issues.append((sev, "CORS reflects subdomain-prefixed origin",
                        f"Sent Origin with evil.com suffix, got ACAO: {r['acao']}"))
