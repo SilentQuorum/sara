@@ -1,0 +1,127 @@
+/* Rendered markdown and reports. */
+
+.md {
+  overflow-wrap: anywhere;
+}
+
+.md > :first-child {
+  margin-top: 0;
+}
+
+.md > :last-child {
+  margin-bottom: 0;
+}
+
+.md p {
+  margin: .5em 0;
+}
+
+.md ul,
+.md ol {
+  margin: .4em 0;
+  padding-left: 1.5em;
+}
+
+.md li {
+  margin: .2em 0;
+}
+
+.md h1 {
+  font-size: 22px;
+  margin: 1em 0 .5em;
+}
+
+.md h2 {
+  font-size: 17px;
+  margin: 1.6em 0 .5em;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.md h3 {
+  font-size: 15px;
+  margin: 1.2em 0 .4em;
+}
+
+.md h4 {
+  font-size: 14px;
+  margin: 1em 0 .3em;
+}
+
+.ev .md h1,
+.ev .md h2,
+.ev .md h3 {
+  font-size: 14px;
+  border: 0;
+  margin: .5em 0 .2em;
+  padding: 0;
+}
+
+.md code {
+  background: var(--sunken);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.md pre {
+  background: var(--sunken);
+  border-radius: 6px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.md pre code {
+  padding: 0;
+  background: none;
+}
+
+.md table {
+  margin: .8em 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.md th,
+.md td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.md th {
+  background: var(--sunken);
+  font-weight: 500;
+}
+
+.md blockquote {
+  margin: .8em 0;
+  padding: 2px 14px;
+  border-left: 3px solid var(--line2);
+  color: var(--mut);
+}
+
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.4em 0;
+}
+
+.report {
+  padding: 28px 34px;
+  max-width: 860px;
+}
+
+.printhead {
+  display: none;
+}
+
+.reportwidth {
+  max-width: 860px;
+}
+
+.report .source {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

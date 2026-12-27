@@ -1,0 +1,16 @@
+*
+!sara
+!ui
+!tools
+tools/*
+!tools/container-binaries.txt
+!config/scope.demo.json
+!config/scope.example.json
+!server.py
+!run.py
+!README.md
+!SECURITY.md
+!LICENSE
+!NOTICE
+!CHANGELOG.md
+**/__pycache__

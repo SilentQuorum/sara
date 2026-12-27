@@ -1,0 +1,66 @@
+/* Design tokens: every colour, font and shadow used in the dashboard. Rebrand here. */
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --sunken: #f0f2f5;
+  --line: #dfe3e9;
+  --line2: #c4cad4;
+  --fg: #161a22;
+  --mut: #5a6373;
+  --brand: #1f4fd6;
+  --brand-h: #1a43b8;
+  --on-brand: #ffffff;
+  --brand-soft: #e9effd;
+  --good: #17713a;
+  --good-soft: #e6f3ea;
+  --warn: #8a5a00;
+  --warn-soft: #fcf3dc;
+  --bad: #b3261e;
+  --bad-soft: #fbeae9;
+  --critical: #8b1238;
+  --high: #c2410c;
+  --medium: #a87400;
+  --low: #2a6f9e;
+  --info: #6b7484;
+  --c-intent: #6a5a94;
+  --c-fact: #2a6f9e;
+  --rail: #11151d;
+  --rail-fg: #c3cad6;
+  --rail-mut: #818b9c;
+  --rail-on: #222938;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow: 0 8px 28px rgba(16, 22, 34, .16);
+  color-scheme: light;
+}
+
+:root[data-theme=dark] {
+  --bg: #0f1217;
+  --surface: #171b22;
+  --sunken: #1e232c;
+  --line: #2a313c;
+  --line2: #414a59;
+  --fg: #e7eaf0;
+  --mut: #9ca5b5;
+  --brand: #7c9cff;
+  --brand-h: #94aeff;
+  --on-brand: #0d1220;
+  --brand-soft: #1d2742;
+  --good: #66bb83;
+  --good-soft: #18291f;
+  --warn: #dcae4e;
+  --warn-soft: #2c2515;
+  --bad: #f08a82;
+  --bad-soft: #341d1c;
+  --critical: #e0668b;
+  --high: #ef8a55;
+  --medium: #d8ab45;
+  --low: #6fb1dc;
+  --info: #97a0b0;
+  --c-intent: #a99bd2;
+  --c-fact: #6fb1dc;
+  --rail: #0b0e13;
+  --rail-on: #1b212c;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}

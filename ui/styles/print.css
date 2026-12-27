@@ -1,0 +1,55 @@
+/* Reports on paper or as PDF. Load last. */
+
+@media print {
+  :root,
+  :root[data-theme=dark] {
+    --bg: #fff;
+    --surface: #fff;
+    --fg: #111;
+    --mut: #555;
+    --line: #ccc;
+    --sunken: #f3f3f3;
+    color-scheme: light;
+  }
+  .rail,
+  .top,
+  .noprint,
+  .toast,
+  .ask {
+    display: none !important;
+  }
+  .app,
+  .work,
+  .page {
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+  .panel {
+    border: 0;
+  }
+  .report {
+    padding: 0;
+    max-width: none;
+  }
+  .printhead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid #111;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .printhead svg {
+    width: 34px;
+    height: 34px;
+  }
+  .md h2,
+  .md h3 {
+    break-after: avoid;
+  }
+  .md tr {
+    break-inside: avoid;
+  }
+}

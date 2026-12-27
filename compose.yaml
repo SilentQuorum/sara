@@ -1,0 +1,48 @@
+# The whole platform: dashboard + scanners, and a local model.
+#   cp .env.example .env    # then set SARA_TOKEN
+#   docker compose up -d
+# Every published port is bound to this machine only.
+name: sara
+
+services:
+  app:
+    build: .
+    image: sara
+    init: true
+    restart: unless-stopped
+    ports: ["127.0.0.1:${SARA_PORT:-8787}:8787"]
+    environment:
+      SARA_TOKEN: ${SARA_TOKEN:?copy .env.example to .env and set SARA_TOKEN}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      SARA_ALLOW_REMOTE_LLM: ${SARA_ALLOW_REMOTE_LLM:-}
+      SARA_HOST_TOKEN: ${SARA_HOST_TOKEN:-}
+      SARA_HOST_URL: ${SARA_HOST_URL:-http://host.docker.internal:8790/v1}
+      SARA_NUM_CTX: ${SARA_NUM_CTX:-16384}
+      SARA_ALLOWED_HOSTS: ${SARA_ALLOWED_HOSTS:-}
+      SARA_LOG_LEVEL: ${SARA_LOG_LEVEL:-INFO}
+    volumes: ["sara-data:/data"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+
+  ollama:
+    image: ollama/ollama:0.40.26
+    restart: unless-stopped
+    volumes: ["ollama-models:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # Downloads the model once (about 2 GB), then exits.
+  model:
+    image: ollama/ollama:0.40.26
+    depends_on: {ollama: {condition: service_healthy}}
+    environment: {OLLAMA_HOST: "http://ollama:11434"}
+    entrypoint: ["ollama", "pull", "${SARA_MODEL:-qwen2.5:3b}"]
+
+volumes:
+  sara-data:
+  ollama-models:

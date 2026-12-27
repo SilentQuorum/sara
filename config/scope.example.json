@@ -1,0 +1,10 @@
+{
+  "_comment": "AUTHORIZATION GATE. List ONLY targets you own or have written permission to test. Default-deny: anything not listed here is refused. A hostname entry also matches its subdomains (example.com matches api.example.com).",
+  "allow_hosts": [
+    "scanme.nmap.org"
+  ],
+  "allow_cidrs": [
+    "192.168.56.0/24"
+  ],
+  "resolve_dns": true
+}

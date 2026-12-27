@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SARA by SQRTech</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%2311151d'/%3E%3Cpath d='M5.500 5.500h9v9h-9z' fill='none' stroke='%23fff' stroke-width='2.400'/%3E%3Cpath d='M8.700 8.700h2.600v2.600H8.700z' fill='%23fff'/%3E%3Cpath d='M16 16h3.500v3.500H16z' fill='%235b86ff'/%3E%3C/svg%3E" />
+<script>
+  // set before first paint so the page never flashes the wrong theme
+  (function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}
+    document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@8.1.9/babel.min.js" integrity="sha384-5zTwgcsw1Dxbsbh3fMxXlVdHDNnuN1M0tr+UPPKrNbjRvcPfmphW6lq1H1De71uk" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js" integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/ui/styles/tokens.css" />
+<link rel="stylesheet" href="/ui/styles/base.css" />
+<link rel="stylesheet" href="/ui/styles/layout.css" />
+<link rel="stylesheet" href="/ui/styles/controls.css" />
+<link rel="stylesheet" href="/ui/styles/components.css" />
+<link rel="stylesheet" href="/ui/styles/live-run.css" />
+<link rel="stylesheet" href="/ui/styles/overlays.css" />
+<link rel="stylesheet" href="/ui/styles/markdown.css" />
+<link rel="stylesheet" href="/ui/styles/responsive.css" />
+<link rel="stylesheet" href="/ui/styles/print.css" />
+</head>
+<body>
+<div id="root"></div>
+<script src="/ui/loader.js" data-entry="/ui/src/main.jsx"></script>
+</body>
+</html>

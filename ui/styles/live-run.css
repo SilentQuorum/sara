@@ -1,0 +1,176 @@
+/* Activity feed, plan and maps. */
+
+.feed {
+  height: calc(100vh - 250px);
+  min-height: 340px;
+  overflow-y: auto;
+}
+
+.ev {
+  display: grid;
+  grid-template-columns: 62px 128px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.ev:first-child {
+  border-top: 0;
+}
+
+.ev time {
+  color: var(--mut);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev .k {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.ev .k small {
+  display: block;
+  color: var(--mut);
+  font-weight: 400;
+}
+
+.ev .t {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ev .t.md {
+  white-space: normal;
+}
+
+.ev.x-bad .k {
+  color: var(--bad);
+}
+
+.ev.x-warn .k {
+  color: var(--warn);
+}
+
+.ev.x-op .k {
+  color: var(--brand);
+}
+
+.cmd {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.cmd+.out {
+  max-height: 220px;
+}
+
+.out+.cmd {
+  margin-top: 12px;
+}
+
+.phase {
+  display: flex;
+  gap: 14px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.phase:first-of-type {
+  border-top: 0;
+}
+
+.phase .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.phase.off {
+  opacity: .55;
+}
+
+.phase .end {
+  text-align: right;
+  display: grid;
+  gap: 5px;
+  justify-items: end;
+  align-content: start;
+}
+
+.wave {
+  padding: 8px 18px;
+  background: var(--sunken);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wave span {
+  color: var(--mut);
+  font-weight: 400;
+}
+
+.chat {
+  max-height: 240px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.chat div {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat .you {
+  color: var(--mut);
+}
+
+.ask {
+  background: var(--surface);
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+svg.map {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  user-select: none;
+  touch-action: none;
+}
+
+svg.map text {
+  fill: var(--fg);
+  font-size: 11px;
+}
+
+svg.map .edge {
+  stroke: var(--line2);
+}
+
+.cmd {
+  margin-top: 8px;
+}
+
+.cmd .failed {
+  color: var(--bad);
+}
+
+.legend {
+  padding: 12px 18px 0;
+  gap: 18px;
+}
+
+.legend .dash {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}

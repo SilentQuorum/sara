@@ -1,0 +1,16 @@
+# SARA by SQRTech: Python dependencies
+#
+# The core framework (agent loop, orchestrator, scope engine, dashboard
+# server) runs on the Python 3.10+ STANDARD LIBRARY ONLY. There is nothing
+# to pip-install to run it against a local backend (Ollama) — just:
+#     python3 server.py
+#
+# The scanner TOOLS are external binaries, installed separately and
+# self-contained by:  ./tools/install.sh
+#
+# ── Optional extras (only if you use these backends) ────────────────
+# AWS Bedrock provider (sara/providers.py BedrockProvider):
+#   boto3>=1.34
+#
+# No extra is needed for the Ollama, Anthropic, OpenAI-compatible, or CLI
+# backends — those use urllib / subprocess from the stdlib.
