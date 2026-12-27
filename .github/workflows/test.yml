@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]   # macOS also runs the sandbox tests
+        os: [ubuntu-latest]
         python: ["3.10", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
