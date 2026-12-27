@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - if: matrix.python == '3.13'   # host_inference.py; its tests skip without it
-        run: pip install -r requirements-host.txt
+        run: pip install --require-hashes -r requirements-host.lock
       - run: python -m unittest discover -s tests -v
 
   container:
