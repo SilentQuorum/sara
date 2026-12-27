@@ -159,7 +159,7 @@ def _favicon(origin: str, timeout: int) -> dict | None:
     if not status or status >= 400 or not body:
         return None
     b64 = base64.encodebytes(body)  # matches Shodan's http.favicon.hash input
-    return {"md5": hashlib.md5(body).hexdigest(), "mmh3": _mmh3_32(b64), "size": len(body)}
+    return {"md5": hashlib.md5(body, usedforsecurity=False).hexdigest(), "mmh3": _mmh3_32(b64), "size": len(body)}
 
 
 def _cors_and_methods(base: str, timeout: int) -> dict:

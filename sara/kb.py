@@ -119,14 +119,13 @@ class KnowledgeBase:
             if self._fts:
                 match = " OR ".join(f'"{w}"' for w in _WORD.findall(query.lower())) or query
                 try:
-                    rows = self._db.execute(
-                        f"SELECT kb.* FROM kb_fts JOIN kb ON kb.id = kb_fts.rowid "
-                        f"WHERE kb_fts MATCH ?{where} ORDER BY bm25(kb_fts) LIMIT ?",
-                        [match, *params, k]).fetchall()
+                    sql = ("SELECT kb.* FROM kb_fts JOIN kb ON kb.id = kb_fts.rowid "
+                           "WHERE kb_fts MATCH ?" + where + " ORDER BY bm25(kb_fts) LIMIT ?")
+                    rows = self._db.execute(sql, [match, *params, k]).fetchall()
                     return [dict(r) for r in rows]
                 except sqlite3.OperationalError:
                     pass   # malformed MATCH syntax from unusual input — fall through
-            rows = self._db.execute(f"SELECT * FROM kb WHERE 1=1{where}", params).fetchall()
+            rows = self._db.execute("SELECT * FROM kb WHERE 1=1" + where, params).fetchall()
         qt = set(_WORD.findall(query.lower()))
         scored = []
         for r in rows:

@@ -570,7 +570,9 @@ class CliProvider(BaseProvider):
                       else os.environ.get("SARA_CLI_STDIN", "").strip().lower() in ("1", "true", "yes")
                       or preset["stdin"])
         self.timeout = timeout
-        resolved = shutil.which(binary) or (binary if os.path.isabs(binary) and os.path.exists(binary) else None)
+        resolved = shutil.which(binary)
+        if not resolved and os.path.isabs(binary) and os.path.isfile(binary):
+            resolved = os.path.realpath(binary)
         if not resolved:
             raise LLMError(f"CLI backend: '{binary}' not found on PATH. Install the {tool} CLI, or set "
                            f"SARA_CLI_BIN (or --base-url) to its path.")

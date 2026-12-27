@@ -26,6 +26,13 @@ class ArchiveStore:
         self._db = db_store
         self._lock = threading.Lock()
 
+    def _safe_path(self, name: str) -> Path:
+        safe = Path(os.path.basename(name))
+        resolved = (self.archive_dir / safe).resolve()
+        if not str(resolved).startswith(str(self.archive_dir.resolve())):
+            raise ValueError(f"path traversal blocked: {name!r}")
+        return resolved
+
     def _add_bytes(self, tar: tarfile.TarFile, name: str, data: bytes) -> None:
         info = tarfile.TarInfo(name=name)
         info.size = len(data)
@@ -44,7 +51,7 @@ class ArchiveStore:
         notes = self._db.notes(assessment_id)
 
         archive_name = f"{assessment_id}.tar.gz"
-        archive_path = self.archive_dir / archive_name
+        archive_path = self._safe_path(archive_name)
 
         with self._lock:
             buf = io.BytesIO()
@@ -76,7 +83,7 @@ class ArchiveStore:
         }
 
     def restore(self, archive_name: str) -> dict:
-        archive_path = self.archive_dir / archive_name
+        archive_path = self._safe_path(archive_name)
         if not archive_path.exists():
             raise ValueError(f"archive {archive_name!r} not found")
 
@@ -105,7 +112,7 @@ class ArchiveStore:
         return archives
 
     def remove(self, archive_name: str) -> bool:
-        p = self.archive_dir / archive_name
+        p = self._safe_path(archive_name)
         if p.exists() and p.suffix == ".gz":
             p.unlink()
             return True

@@ -1,8 +1,20 @@
 # Security
 
+## Supported versions
+
+Only the latest release on `main` receives security fixes.
+
 ## Reporting a problem
-Please tell us privately, for example through the repository's security advisory
-page. Don't open a public issue. We count a scope bypass, a sandbox escape, or
+
+Please tell us privately:
+
+1. Open a [GitHub security advisory](https://github.com/SilentQuorum/sara/security/advisories/new) (preferred).
+2. Or email **security@sqrtech.co.in** with a description and steps to reproduce.
+
+We aim to acknowledge reports within 48 hours and to publish a fix within
+14 days of confirmation. We will credit reporters unless they prefer otherwise.
+
+Don't open a public issue. We count a scope bypass, a sandbox escape, or
 another website being able to drive your dashboard as vulnerabilities.
 
 ## Trust model

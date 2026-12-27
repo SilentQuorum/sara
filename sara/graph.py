@@ -573,9 +573,9 @@ class GraphStore:
                 "SELECT id FROM exploration_nodes WHERE assessment_id=?",
                 (assessment_id,))]
             if ids:
-                q = ",".join("?" * len(ids))
+                placeholders = ",".join("?" * len(ids))
                 self._db.execute(
-                    f"DELETE FROM exploration_anchors WHERE node_id IN ({q})", ids)
+                    "DELETE FROM exploration_anchors WHERE node_id IN (" + placeholders + ")", ids)
             self._db.execute(
                 "DELETE FROM exploration_nodes WHERE assessment_id=?", (assessment_id,))
             self._db.execute(

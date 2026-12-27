@@ -150,7 +150,7 @@ def _lab_lookup(raw_id: str) -> tuple[bool, list[tuple]]:
     query = f"SELECT id, username, note FROM users WHERE id = {raw_id}"
     with _lab_lock:
         try:
-            return True, _lab_db.execute(query).fetchall()
+            return True, _lab_db.execute(query).fetchall()  # nosec B608 — intentionally vulnerable practice target
         except sqlite3.Error:
             return False, []
 

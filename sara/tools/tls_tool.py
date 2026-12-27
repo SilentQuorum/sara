@@ -62,7 +62,7 @@ def run(target: str, port: int = 443, timeout: int = 15):
         validated = False
         note = f"certificate did NOT validate: {e.verify_message if hasattr(e, 'verify_message') else e}"
         # retry without verification just to read version/cipher
-        ctx2 = ssl._create_unverified_context()
+        ctx2 = ssl._create_unverified_context()  # nosec B323 — intentional: reads version/cipher after cert failure
         try:
             with socket.create_connection((host, port), timeout=timeout) as sock:
                 with ctx2.wrap_socket(sock, server_hostname=host) as ssock:
